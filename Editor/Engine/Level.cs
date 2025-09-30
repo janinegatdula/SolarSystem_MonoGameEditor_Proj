@@ -24,7 +24,7 @@ namespace Editor.Engine
         public void LoadContent(ContentManager _content) //load the content models into the level
         {
             //Models teapot = new(_content.Load<Model>("Teapot"), _content.Load<Texture>("Metal"), Vector3.Zero, 1.0f);
-            Models teapot = new(_content, "Sun", "Metal", "MyShader", Vector3.Zero, 1.0f);
+            Models teapot = new(_content, "Sun", "SunDiffuse", "MyShader", Vector3.Zero, 2.0f);
             //teapot.SetShader(_content.Load<Effect>("MyShader"));
             AddModel(teapot);
         }
