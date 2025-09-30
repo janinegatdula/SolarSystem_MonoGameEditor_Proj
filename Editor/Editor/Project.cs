@@ -35,7 +35,7 @@ namespace Editor.Editor
         public void AddLevel(ContentManager _content) //add level method needs its contents
         {
             CurrentLevel = new();
-            CurrentLevel.LoadContent(_content); //under level class, the contents are loaded 
+            //CurrentLevel.LoadContent(_content); //under level class, the contents are loaded 
             Levels.Add(CurrentLevel); // the level is added to the list under project
         }
 
