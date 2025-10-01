@@ -93,9 +93,6 @@ namespace Editor.Engine
                 AddModel(moon);
             }
 
-            
-
-            
         }
 
         public void AddModel(Models _model) //add model method
