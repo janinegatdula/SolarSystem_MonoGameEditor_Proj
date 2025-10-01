@@ -29,6 +29,21 @@ namespace Editor.Engine
             AddModel(teapot);
         }
 
+        //ADD SUN METHOD
+        public void LoadSun(ContentManager _content) //load the content models into the level
+        {
+            bool sunExists = m_models.Any(m => m.Texture.Tag != null && m.Texture.Tag.ToString() == "SunDiffuse");
+
+            if (!sunExists)
+            {
+                //Models teapot = new(_content.Load<Model>("Teapot"), _content.Load<Texture>("Metal"), Vector3.Zero, 1.0f);
+                Models teapot = new(_content, "Sun", "SunDiffuse", "MyShader", Vector3.Zero, 2.0f);
+                //teapot.SetShader(_content.Load<Effect>("MyShader"));
+                AddModel(teapot);
+            }
+            
+        }
+
         public void AddModel(Models _model) //add model method
         {
             m_models.Add(_model);

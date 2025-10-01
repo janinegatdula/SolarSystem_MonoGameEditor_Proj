@@ -84,7 +84,8 @@ namespace Editor
 
         private void addSunToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Game.Project.CurrentLevel.LoadContent(Game.Content);
+            
+            Game.Project.CurrentLevel.LoadSun(Game.Content);
         }
     }
 }
