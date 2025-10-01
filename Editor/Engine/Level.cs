@@ -186,7 +186,7 @@ namespace Editor.Engine
             }
 
             int planetCount = _stream.ReadInt32();
-            m_planets.Clear();
+            //m_planets.Clear();
             for (int count = 0; count < planetCount; count++)
             {
                 int index = _stream.ReadInt32();
@@ -198,7 +198,7 @@ namespace Editor.Engine
             }
 
             int moonCount = _stream.ReadInt32();
-            m_moons.Clear();
+            //m_moons.Clear();
             for (int count = 0; count < moonCount; count++) 
             {
                 int index = _stream.ReadInt32();
