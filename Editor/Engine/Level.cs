@@ -49,18 +49,18 @@ namespace Editor.Engine
         //ADD PLANET
         public void LoadPlanet(ContentManager _content) //load the content models into the level
         {
-            if (m_planets.Count >= 5) return;
+            if (m_planets.Count >= 5) return; //If more than 5 planets, return
 
             Random r = new Random();
 
-            float x = r.Next(-150, 150);
-            float y = r.Next(-90, 90);
+            float x = r.Next(-150, 150); //RANDOM X POSITION
+            float y = r.Next(-90, 90);  //RANDOM Y POSITION
 
             //Models teapot = new(_content.Load<Model>("Teapot"), _content.Load<Texture>("Metal"), Vector3.Zero, 1.0f);
             Models planet = new(_content, "World", "WorldDiffuse", "MyShader", new Vector3(x, y, 0), 0.75f);
             //teapot.SetShader(_content.Load<Effect>("MyShader"));
-            float spnSpeed = (float)(0.02 + r.NextDouble() * 0.01);
-            float orbSpeed = (float)(0.001 + r.NextDouble() * 0.001);
+            float spnSpeed = (float)(0.02 + r.NextDouble() * 0.01); //SPIN SPEED AT Y AXIS
+            float orbSpeed = (float)(0.001 + r.NextDouble() * 0.001); //ORBIT SPEED AT Y AXIS
 
             m_planets.Add((planet, spnSpeed, orbSpeed));
 
@@ -81,9 +81,10 @@ namespace Editor.Engine
                 //spin around its own y axis
                 planet.Rotation = new Vector3(planet.Rotation.X, planet.Rotation.Y + spinSpeed, planet.Rotation.Z);
 
-                Vector2 pos = new Vector2(planet.Position.X, planet.Position.Y);
-                pos = Vector2.Transform(pos, Matrix.CreateRotationZ(orbitSpeed));
+                Vector2 pos = new Vector2(planet.Position.X, planet.Position.Y); //get the current 2d positions
+                pos = Vector2.Transform(pos, Matrix.CreateRotationZ(orbitSpeed)); //rotation around the sun - origin
 
+                //update the 3d position
                 planet.Position = new Vector3(pos.X, pos.Y, planet.Position.Z);
             }
 
