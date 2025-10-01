@@ -148,7 +148,31 @@ namespace Editor.Engine
             {
                 model.Serialize(_stream);
             }
+
+            _stream.Write(m_planets.Count);
+            foreach(var (planet, spinSpeed, orbitSpeed) in m_planets)
+            {
+                int index = m_models.IndexOf(planet);
+                _stream.Write(index);
+                _stream.Write(spinSpeed);
+                _stream.Write(orbitSpeed);
+            }
+
+            _stream.Write(m_moons.Count);
+            foreach (var (moon, parent, spinSpeed, orbitSpeed) in m_moons)
+            {
+                int index = m_models.IndexOf(moon);
+                int parentInd = m_models.IndexOf(parent);
+
+                _stream.Write(index);
+                _stream.Write(parentInd);
+                _stream.Write(spinSpeed);
+                _stream.Write(orbitSpeed);
+            }
+
             m_camera.Serialize(_stream);
+
+
         }
 
         public void Deserialize(BinaryReader _stream, ContentManager _content) //load method
@@ -160,6 +184,34 @@ namespace Editor.Engine
                 m.Deserialize(_stream, _content);
                 m_models.Add(m);
             }
+
+            int planetCount = _stream.ReadInt32();
+            m_planets.Clear();
+            for (int count = 0; count < planetCount; count++)
+            {
+                int index = _stream.ReadInt32();
+                float spinSpeed = _stream.ReadSingle();
+                float orbitSpeed = _stream.ReadSingle();
+
+                Models planet = m_models[index];
+                m_planets.Add((planet, spinSpeed, orbitSpeed));
+            }
+
+            int moonCount = _stream.ReadInt32();
+            m_moons.Clear();
+            for (int count = 0; count < moonCount; count++) 
+            {
+                int index = _stream.ReadInt32();
+                int parentInd = _stream.ReadInt32();
+                float spinSpeed = _stream.ReadSingle();
+                float orbitSpeed = _stream.ReadSingle();
+
+                Models moon = m_models[index];
+                Models parent = m_models[parentInd];
+
+                m_moons.Add((moon, parent, spinSpeed, orbitSpeed));
+            }
+
             m_camera.Deserialize(_stream, _content);
         }
     }
