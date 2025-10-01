@@ -10,6 +10,7 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 namespace Editor.Engine
 {
+
     internal class Level : ISerializable //RESPONSIBLE FOR INITIALIZING THE CONTENTS OF THE LEVEL
     {
         //accessors
@@ -17,6 +18,7 @@ namespace Editor.Engine
 
         //members
         private List<Models> m_models = new(); //level has its list of models
+        private List<(Models model, float spinSpeed, float orbitSpeed)> m_planets = new(); //level has a list of planets
         private Camera m_camera = new(new Vector3(0, 0, 300), 16 / 9);
 
         public Level() { }
@@ -37,9 +39,9 @@ namespace Editor.Engine
             if (!sunExists)
             {
                 //Models teapot = new(_content.Load<Model>("Teapot"), _content.Load<Texture>("Metal"), Vector3.Zero, 1.0f);
-                Models teapot = new(_content, "Sun", "SunDiffuse", "MyShader", Vector3.Zero, 2.0f);
+                Models sun = new(_content, "Sun", "SunDiffuse", "MyShader", Vector3.Zero, 2.0f);
                 //teapot.SetShader(_content.Load<Effect>("MyShader"));
-                AddModel(teapot);
+                AddModel(sun);
             }
             
         }
@@ -47,12 +49,23 @@ namespace Editor.Engine
         //ADD PLANET
         public void LoadPlanet(ContentManager _content) //load the content models into the level
         {
-       
-         //Models teapot = new(_content.Load<Model>("Teapot"), _content.Load<Texture>("Metal"), Vector3.Zero, 1.0f);
-         Models teapot = new(_content, "World", "WorldDiffuse", "MyShader", Vector3.Zero, 2.0f);
-         //teapot.SetShader(_content.Load<Effect>("MyShader"));
-          AddModel(teapot);
-     
+            if (m_planets.Count >= 5) return;
+
+            Random r = new Random();
+
+            float x = r.Next(-150, 150);
+            float y = r.Next(-90, 90);
+
+            //Models teapot = new(_content.Load<Model>("Teapot"), _content.Load<Texture>("Metal"), Vector3.Zero, 1.0f);
+            Models planet = new(_content, "World", "WorldDiffuse", "MyShader", new Vector3(x, y, 0), 0.75f);
+            //teapot.SetShader(_content.Load<Effect>("MyShader"));
+            float spnSpeed = (float)(0.02 + r.NextDouble() * 0.01);
+            float orbSpeed = (float)(0.001 + r.NextDouble() * 0.001);
+
+            m_planets.Add((planet, spnSpeed, orbSpeed));
+
+            AddModel(planet);
+
 
         }
 
@@ -63,6 +76,17 @@ namespace Editor.Engine
 
         public void Render() //render method
         {
+            foreach (var (planet, spinSpeed, orbitSpeed) in m_planets) 
+            {
+                //spin around its own y axis
+                planet.Rotation = new Vector3(planet.Rotation.X, planet.Rotation.Y + spinSpeed, planet.Rotation.Z);
+
+                Vector2 pos = new Vector2(planet.Position.X, planet.Position.Y);
+                pos = Vector2.Transform(pos, Matrix.CreateRotationZ(orbitSpeed));
+
+                planet.Position = new Vector3(pos.X, pos.Y, planet.Position.Z);
+            }
+
             foreach (Models m in m_models) //for each models
             {
                 m.Render(m_camera.View, m_camera.Projection);
