@@ -38,13 +38,13 @@ namespace Editor
             loadToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             exitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             toolStripMenuItem1 = new System.Windows.Forms.ToolStripSeparator();
-            splitContainer = new System.Windows.Forms.SplitContainer();
-            statusStrip1 = new System.Windows.Forms.StatusStrip();
-            toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
             controlsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             addSunToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             addPlanetToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             addMoonToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            splitContainer = new System.Windows.Forms.SplitContainer();
+            statusStrip1 = new System.Windows.Forms.StatusStrip();
+            toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer).BeginInit();
             splitContainer.SuspendLayout();
@@ -71,7 +71,7 @@ namespace Editor
             // 
             projectToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { createToolStripMenuItem, saveToolStripMenuItem, loadToolStripMenuItem });
             projectToolStripMenuItem.Name = "projectToolStripMenuItem";
-            projectToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            projectToolStripMenuItem.Size = new System.Drawing.Size(111, 22);
             projectToolStripMenuItem.Text = "Project";
             // 
             // createToolStripMenuItem
@@ -99,7 +99,7 @@ namespace Editor
             // 
             exitToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { toolStripMenuItem1 });
             exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            exitToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            exitToolStripMenuItem.Size = new System.Drawing.Size(111, 22);
             exitToolStripMenuItem.Text = "Exit";
             exitToolStripMenuItem.Click += exitToolStripMenuItem_Click;
             // 
@@ -107,6 +107,33 @@ namespace Editor
             // 
             toolStripMenuItem1.Name = "toolStripMenuItem1";
             toolStripMenuItem1.Size = new System.Drawing.Size(57, 6);
+            // 
+            // controlsToolStripMenuItem
+            // 
+            controlsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { addSunToolStripMenuItem, addPlanetToolStripMenuItem, addMoonToolStripMenuItem });
+            controlsToolStripMenuItem.Name = "controlsToolStripMenuItem";
+            controlsToolStripMenuItem.Size = new System.Drawing.Size(64, 20);
+            controlsToolStripMenuItem.Text = "Controls";
+            // 
+            // addSunToolStripMenuItem
+            // 
+            addSunToolStripMenuItem.Name = "addSunToolStripMenuItem";
+            addSunToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            addSunToolStripMenuItem.Text = "Add Sun";
+            addSunToolStripMenuItem.Click += addSunToolStripMenuItem_Click;
+            // 
+            // addPlanetToolStripMenuItem
+            // 
+            addPlanetToolStripMenuItem.Name = "addPlanetToolStripMenuItem";
+            addPlanetToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            addPlanetToolStripMenuItem.Text = "Add Planet";
+            addPlanetToolStripMenuItem.Click += addPlanetToolStripMenuItem_Click;
+            // 
+            // addMoonToolStripMenuItem
+            // 
+            addMoonToolStripMenuItem.Name = "addMoonToolStripMenuItem";
+            addMoonToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            addMoonToolStripMenuItem.Text = "Add Moon";
             // 
             // splitContainer
             // 
@@ -136,32 +163,6 @@ namespace Editor
             toolStripStatusLabel1.Name = "toolStripStatusLabel1";
             toolStripStatusLabel1.Size = new System.Drawing.Size(54, 17);
             toolStripStatusLabel1.Text = "ToolStrip";
-            // 
-            // controlsToolStripMenuItem
-            // 
-            controlsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { addSunToolStripMenuItem, addPlanetToolStripMenuItem, addMoonToolStripMenuItem });
-            controlsToolStripMenuItem.Name = "controlsToolStripMenuItem";
-            controlsToolStripMenuItem.Size = new System.Drawing.Size(64, 20);
-            controlsToolStripMenuItem.Text = "Controls";
-            // 
-            // addSunToolStripMenuItem
-            // 
-            addSunToolStripMenuItem.Name = "addSunToolStripMenuItem";
-            addSunToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            addSunToolStripMenuItem.Text = "Add Sun";
-            addSunToolStripMenuItem.Click += addSunToolStripMenuItem_Click;
-            // 
-            // addPlanetToolStripMenuItem
-            // 
-            addPlanetToolStripMenuItem.Name = "addPlanetToolStripMenuItem";
-            addPlanetToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            addPlanetToolStripMenuItem.Text = "Add Planet";
-            // 
-            // addMoonToolStripMenuItem
-            // 
-            addMoonToolStripMenuItem.Name = "addMoonToolStripMenuItem";
-            addMoonToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            addMoonToolStripMenuItem.Text = "Add Moon";
             // 
             // FormEditor
             // 

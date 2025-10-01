@@ -44,6 +44,18 @@ namespace Editor.Engine
             
         }
 
+        //ADD PLANET
+        public void LoadPlanet(ContentManager _content) //load the content models into the level
+        {
+       
+         //Models teapot = new(_content.Load<Model>("Teapot"), _content.Load<Texture>("Metal"), Vector3.Zero, 1.0f);
+         Models teapot = new(_content, "World", "WorldDiffuse", "MyShader", Vector3.Zero, 2.0f);
+         //teapot.SetShader(_content.Load<Effect>("MyShader"));
+          AddModel(teapot);
+     
+
+        }
+
         public void AddModel(Models _model) //add model method
         {
             m_models.Add(_model);

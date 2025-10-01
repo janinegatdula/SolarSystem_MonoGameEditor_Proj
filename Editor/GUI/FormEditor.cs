@@ -84,8 +84,14 @@ namespace Editor
 
         private void addSunToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            
+
             Game.Project.CurrentLevel.LoadSun(Game.Content);
+        }
+
+        private void addPlanetToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Game.Project.CurrentLevel.LoadPlanet(Game.Content);
+
         }
     }
 }
