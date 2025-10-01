@@ -134,6 +134,7 @@ namespace Editor
             addMoonToolStripMenuItem.Name = "addMoonToolStripMenuItem";
             addMoonToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             addMoonToolStripMenuItem.Text = "Add Moon";
+            addMoonToolStripMenuItem.Click += addMoonToolStripMenuItem_Click;
             // 
             // splitContainer
             // 

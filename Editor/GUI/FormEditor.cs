@@ -93,5 +93,10 @@ namespace Editor
             Game.Project.CurrentLevel.LoadPlanet(Game.Content);
 
         }
+
+        private void addMoonToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Game.Project.CurrentLevel.LoadMoon(Game.Content);
+        }
     }
 }

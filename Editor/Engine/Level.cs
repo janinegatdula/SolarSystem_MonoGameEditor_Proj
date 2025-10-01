@@ -18,7 +18,9 @@ namespace Editor.Engine
 
         //members
         private List<Models> m_models = new(); //level has its list of models
-        private List<(Models model, float spinSpeed, float orbitSpeed)> m_planets = new(); //level has a list of planets
+        private List<(Models planet, float spinSpeed, float orbitSpeed)> m_planets = new(); //level has a list of planets
+        private List<(Models moon, Models parent, float spinSpeed, float orbitSpeed)> m_moons = new(); //level has a list of moons
+
         private Camera m_camera = new(new Vector3(0, 0, 300), 16 / 9);
 
         public Level() { }
@@ -65,8 +67,35 @@ namespace Editor.Engine
             m_planets.Add((planet, spnSpeed, orbSpeed));
 
             AddModel(planet);
+        }
+
+        //ADD MOON
+        public void LoadMoon(ContentManager _content) //load the content models into the level
+        {
+
+            Random r = new Random();
 
 
+            foreach (var (planet, a, b) in m_planets){ //for each planet, we add a moon
+                //IN THE PLANET'S POSITION BUT + 20 ALONGSIDE THE X AXIS
+                Vector3 pos = new Vector3(planet.Position.X + 20, planet.Position.Y, planet.Position.Z);
+
+                float size = (float)(0.2 + r.NextDouble() * 0.2); //random scale 0.2 to 0.4
+
+                float spnSpeed = (float)(0.005 + r.NextDouble() * 0.005); //SPIN SPEED AT Y AXIS
+                float orbSpeed = (float)(0.01 + r.NextDouble() * 0.01); //ORBIT SPEED AT Y AXIS
+
+                //Models teapot = new(_content.Load<Model>("Teapot"), _content.Load<Texture>("Metal"), Vector3.Zero, 1.0f);
+                Models moon = new(_content, "Moon", "MoonDiffuse", "MyShader", pos, size);
+
+                m_moons.Add((moon, planet, spnSpeed, orbSpeed));
+
+                AddModel(moon);
+            }
+
+            
+
+            
         }
 
         public void AddModel(Models _model) //add model method
@@ -76,6 +105,24 @@ namespace Editor.Engine
 
         public void Render() //render method
         {
+            foreach(var (moon, parent, spinSpd, orbSpd) in m_moons)
+            {
+                //spin around its own y axis
+                moon.Rotation = new Vector3(moon.Rotation.X, moon.Rotation.Y + spinSpd, moon.Rotation.Z);
+
+                //get the parent position
+                Vector2 parentpos = new Vector2(parent.Position.X, parent.Position.Y);
+
+                //get the current moon 2d position relative to the parent
+                Vector2 moonpos = new Vector2(moon.Position.X, moon.Position.Y) - parentpos;
+
+                //rotation around the parent 
+                moonpos = Vector2.Transform(moonpos, Matrix.CreateRotationZ(orbSpd));
+
+                //update the 3d position
+                moon.Position = new Vector3(moonpos.X + parentpos.X, moonpos.Y + parentpos.Y, moon.Position.Z);
+            }
+
             foreach (var (planet, spinSpeed, orbitSpeed) in m_planets) 
             {
                 //spin around its own y axis
